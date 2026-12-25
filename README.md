@@ -457,13 +457,13 @@ PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e
 
 The project includes instructions for AI coding agents. They are plain Markdown and not tied to one tool:
 
-| Path                          | Purpose                                                                                 |
-| ----------------------------- | --------------------------------------------------------------------------------------- |
-| `AGENTS.md`                   | Starting point: layout, commands, safety rules and what to do after each kind of change |
-| `.agents/rules/`              | Six guides: coding, structure, API, database, components and theming, testing           |
-| `.agents/skills/`             | Seven step-by-step skills: schemas, API modules, pages, forms, lists, Kanban, E2E tests |
-| `.agents/mcp.example.json`    | Optional MCP servers (Docker, PostgreSQL, Postman), off by default                      |
-| `CLAUDE.md`, `.claude/skills` | Point Claude Code to the same files                                                     |
+| Path                          | Purpose                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| `AGENTS.md`                   | Starting point: layout, commands, safety rules and what to do after each kind of change          |
+| `.agents/rules/`              | Six guides: coding, structure, API, database, components and theming, testing                    |
+| `.agents/skills/`             | Eight step-by-step skills: schemas, API modules, pages, forms, lists, Kanban, E2E tests, commits |
+| `.agents/mcp.example.json`    | Optional MCP servers (Docker, PostgreSQL, Postman), off by default                               |
+| `CLAUDE.md`, `.claude/skills` | Point Claude Code to the same files                                                              |
 
 For a tool that does not read `AGENTS.md` by itself, point it to that file.
 

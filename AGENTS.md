@@ -53,6 +53,7 @@ Step-by-step guides for common tasks are in `.agents/skills/<name>/SKILL.md`:
 - `create-list-with-filters`
 - `setup-kanban-column`
 - `create-e2e-test`
+- `commit-changes`
 
 ## After You Change
 
@@ -66,7 +67,8 @@ Step-by-step guides for common tasks are in `.agents/skills/<name>/SKILL.md`:
 
 ## Commits
 
-Use conventional commits (`feat:`, `fix:`, `docs:` and so on). Commit or push only when asked.
+Use conventional commits (`feat:`, `fix:`, `docs:` and so on). Commit or push only when asked, and add no
+co-author lines. Follow the `commit-changes` skill.
 
 ## MCP Servers
 
