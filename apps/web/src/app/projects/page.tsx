@@ -1,7 +1,7 @@
 import { ProjectsClient } from './projects-client';
 import type { ProjectWithCounts } from '@taskflow/shared';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 async function getProjects(): Promise<ProjectWithCounts[] | null> {
   try {

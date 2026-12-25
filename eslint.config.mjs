@@ -17,6 +17,9 @@ export default [
       '@typescript-eslint': tsPlugin,
     },
     rules: {
+      // TypeScript checks undefined names itself, and the plugin rule below replaces no-unused-vars
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': [
         'error',
@@ -28,6 +31,14 @@ export default [
     },
   },
   {
-    ignores: ['**/node_modules/**', '**/dist/**', '**/.next/**', '**/coverage/**'],
+    // CommonJS config files
+    files: ['**/*.js'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: { module: 'writable', require: 'readonly', process: 'readonly', __dirname: 'readonly' },
+    },
+  },
+  {
+    ignores: ['**/node_modules/**', '**/dist/**', '**/.next/**', '**/.next-e2e/**', '**/playwright-report/**', '**/coverage/**'],
   },
 ];

@@ -4,8 +4,10 @@ import { QueryClient, QueryClientProvider, MutationCache } from '@tanstack/react
 import { useState } from 'react';
 import { toast, Toaster } from 'sonner';
 import { ApiError } from '@/lib/api';
+import { useTheme } from '@/lib/use-theme';
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  const { theme } = useTheme();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -35,7 +37,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <Toaster position="top-right" richColors closeButton duration={4000} />
+      <Toaster theme={theme} position="top-right" richColors closeButton duration={4000} />
     </QueryClientProvider>
   );
 }

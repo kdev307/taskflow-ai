@@ -4,6 +4,7 @@ node_modules/
 # Build outputs
 dist/
 .next/
+.next-e2e/
 out/
 
 # Environment variables
@@ -26,6 +27,8 @@ Thumbs.db
 
 # Testing
 coverage/
+playwright-report/
+test-results/
 
 # Prisma
 apps/api/prisma/migrations/**/migration_lock.toml

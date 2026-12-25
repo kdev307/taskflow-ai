@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { cn } from '@/lib/utils';
 import { Button } from './button';
 
 interface AlertDialogProps {
@@ -39,18 +38,10 @@ export function AlertDialog({
         <h2 className="text-lg font-semibold">{title}</h2>
         <p className="text-sm text-muted-foreground mt-2">{description}</p>
         <div className="flex justify-end gap-2 mt-6">
-          <Button
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            disabled={isLoading}
-          >
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isLoading}>
             {cancelLabel}
           </Button>
-          <Button
-            variant={variant}
-            onClick={onConfirm}
-            disabled={isLoading}
-          >
+          <Button variant={variant} onClick={onConfirm} disabled={isLoading}>
             {isLoading ? 'Deleting...' : confirmLabel}
           </Button>
         </div>

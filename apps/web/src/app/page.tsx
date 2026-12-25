@@ -1,7 +1,7 @@
 import { DashboardClient } from './dashboard-client';
 import type { DashboardResponse } from '@taskflow/shared';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 async function getDashboardData(): Promise<DashboardResponse | null> {
   try {

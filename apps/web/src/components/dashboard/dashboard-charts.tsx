@@ -24,7 +24,7 @@ interface DashboardChartsProps {
 const TASK_STATUS_COLORS = {
   'To Do': '#737373',
   'In Progress': '#22c55e',
-  'Completed': '#06b6d4',
+  Completed: '#06b6d4',
 };
 
 const PROJECT_STATUS_COLORS = {
@@ -32,6 +32,15 @@ const PROJECT_STATUS_COLORS = {
   Completed: '#06b6d4',
   Archived: '#737373',
 };
+
+const TOOLTIP_STYLE = {
+  backgroundColor: 'hsl(var(--popover))',
+  border: '1px solid hsl(var(--border))',
+  borderRadius: '8px',
+  color: 'hsl(var(--popover-foreground))',
+};
+
+const TOOLTIP_ITEM_STYLE = { color: 'hsl(var(--popover-foreground))' };
 
 export function DashboardCharts({ projectStats, taskStats }: DashboardChartsProps) {
   const taskPieData = [
@@ -46,9 +55,8 @@ export function DashboardCharts({ projectStats, taskStats }: DashboardChartsProp
     { name: 'Archived', value: projectStats.archived, fill: PROJECT_STATUS_COLORS.Archived },
   ];
 
-  const completionRate = taskStats.total > 0
-    ? Math.round((taskStats.completed / taskStats.total) * 100)
-    : 0;
+  const completionRate =
+    taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -80,17 +88,8 @@ export function DashboardCharts({ projectStats, taskStats }: DashboardChartsProp
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'hsl(0, 0%, 9%)',
-                      border: '1px solid hsl(0, 0%, 16%)',
-                      borderRadius: '8px',
-                      color: 'hsl(0, 0%, 95%)',
-                    }}
-                  />
-                  <Legend
-                    wrapperStyle={{ fontSize: '12px' }}
-                  />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -116,30 +115,23 @@ export function DashboardCharts({ projectStats, taskStats }: DashboardChartsProp
           ) : (
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={projectBarData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(0, 0%, 16%)"
-                  vertical={false}
-                />
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
                 <XAxis
                   dataKey="name"
-                  tick={{ fill: 'hsl(0, 0%, 55%)', fontSize: 12 }}
-                  axisLine={{ stroke: 'hsl(0, 0%, 16%)' }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  axisLine={{ stroke: 'hsl(var(--border))' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: 'hsl(0, 0%, 55%)', fontSize: 12 }}
-                  axisLine={{ stroke: 'hsl(0, 0%, 16%)' }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  axisLine={{ stroke: 'hsl(var(--border))' }}
                   tickLine={false}
                   allowDecimals={false}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(0, 0%, 9%)',
-                    border: '1px solid hsl(0, 0%, 16%)',
-                    borderRadius: '8px',
-                    color: 'hsl(0, 0%, 95%)',
-                  }}
+                  contentStyle={TOOLTIP_STYLE}
+                  itemStyle={TOOLTIP_ITEM_STYLE}
+                  cursor={{ fill: 'hsl(var(--muted))' }}
                 />
                 <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                   {projectBarData.map((entry, index) => (

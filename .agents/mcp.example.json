@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "docker": {
+      "command": "uvx",
+      "args": ["mcp-docker"]
+    },
+    "postgres": {
+      "command": "uvx",
+      "args": ["mcp-postgres"],
+      "env": {
+        "DATABASE_URL": "postgresql://taskflow:taskflow@localhost:5434/taskflow"
+      }
+    },
+    "postman": {
+      "command": "uvx",
+      "args": ["mcp-postman"],
+      "env": {
+        "POSTMAN_API_KEY": "<your-postman-api-key>"
+      }
+    }
+  }
+}
