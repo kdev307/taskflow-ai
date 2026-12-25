@@ -17,12 +17,11 @@ import {
   KeyboardSensor,
 } from '@dnd-kit/core';
 import { AlertCircle } from 'lucide-react';
-import { apiClient, ApiError } from '@/lib/api';
+import { apiClient } from '@/lib/api';
 import { Select } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   TASK_STATUS,
-  TASK_STATUS_OPTIONS,
   TASK_PRIORITY_OPTIONS,
   type TaskWithProject,
   type ProjectWithCounts,
@@ -60,7 +59,11 @@ export function KanbanBoard({ initialTasks, initialProjects }: KanbanBoardProps)
   const queryString = queryParams.toString();
 
   // Fetch tasks
-  const { data: tasks, isLoading, isError } = useQuery<TaskWithProject[]>({
+  const {
+    data: tasks,
+    isLoading,
+    isError,
+  } = useQuery<TaskWithProject[]>({
     queryKey: ['tasks', 'board', queryString],
     queryFn: () =>
       apiClient.get<TaskWithProject[]>(`/api/tasks${queryString ? `?${queryString}` : ''}`),
@@ -84,7 +87,10 @@ export function KanbanBoard({ initialTasks, initialProjects }: KanbanBoardProps)
 
       queryClient.setQueryData<TaskWithProject[]>(
         ['tasks', 'board', queryString],
-        (old) => old?.map((t) => (t.id === taskId ? { ...t, status: status as TaskWithProject['status'] } : t)) ?? [],
+        (old) =>
+          old?.map((t) =>
+            t.id === taskId ? { ...t, status: status as TaskWithProject['status'] } : t,
+          ) ?? [],
       );
 
       return { previous };
@@ -210,9 +216,7 @@ export function KanbanBoard({ initialTasks, initialProjects }: KanbanBoardProps)
             </div>
           </div>
 
-          <DragOverlay>
-            {activeTask && <TaskCard task={activeTask} isDragging />}
-          </DragOverlay>
+          <DragOverlay>{activeTask && <TaskCard task={activeTask} isDragging />}</DragOverlay>
         </DndContext>
       )}
     </div>

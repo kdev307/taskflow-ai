@@ -29,7 +29,7 @@ test.describe('Flow 1: Create Project', () => {
     await page.fill('textarea#description', 'Created by Playwright');
 
     // Submit
-    await page.click('button:has-text("Create Project")');
+    await page.click('form button:has-text("Create Project")');
 
     // Verify project appears
     await expect(page.locator('text=E2E Test Project')).toBeVisible({ timeout: 5000 });
@@ -40,7 +40,7 @@ test.describe('Flow 1: Create Project', () => {
     await page.click('button:has-text("New Project")');
 
     // Submit without filling name
-    await page.click('button:has-text("Create Project")');
+    await page.click('form button:has-text("Create Project")');
 
     // Should show validation error
     await expect(page.locator('text=Project name is required')).toBeVisible();
@@ -140,16 +140,31 @@ test.describe('Flow 4: Complete Task', () => {
 test.describe('Flow 5: Search and Filter', () => {
   test('should filter tasks by search and status', async ({ page }) => {
     const project = await api.createProject({ name: 'Filter Project' });
-    await api.createTask({ title: 'Alpha Task', projectId: project.id, status: 'TODO', priority: 'HIGH' });
-    await api.createTask({ title: 'Beta Task', projectId: project.id, status: 'IN_PROGRESS', priority: 'LOW' });
-    await api.createTask({ title: 'Gamma Task', projectId: project.id, status: 'TODO', priority: 'HIGH' });
+    await api.createTask({
+      title: 'Alpha Task',
+      projectId: project.id,
+      status: 'TODO',
+      priority: 'HIGH',
+    });
+    await api.createTask({
+      title: 'Beta Task',
+      projectId: project.id,
+      status: 'IN_PROGRESS',
+      priority: 'LOW',
+    });
+    await api.createTask({
+      title: 'Gamma Task',
+      projectId: project.id,
+      status: 'TODO',
+      priority: 'HIGH',
+    });
 
     await page.goto('/tasks');
     await page.waitForLoadState('networkidle');
 
     // Search for "Alpha"
     await page.fill('input[placeholder="Search tasks..."]', 'Alpha');
-    await page.waitForTimeout(500); // wait for debounce
+    await expect(page).toHaveURL(/search=Alpha/); // debounced
 
     // Should show only Alpha
     await expect(page.locator('text=Alpha Task')).toBeVisible();
@@ -157,7 +172,8 @@ test.describe('Flow 5: Search and Filter', () => {
 
     // Clear search and filter by status
     await page.fill('input[placeholder="Search tasks..."]', '');
-    await page.waitForTimeout(500);
+    await expect(page).not.toHaveURL(/search=/);
+    await expect(page.locator('text=Beta Task')).toBeVisible();
     await page.selectOption('select:nth-of-type(2)', 'TODO'); // Status filter
 
     // Should show TODO tasks only

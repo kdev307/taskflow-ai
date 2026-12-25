@@ -4,18 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import {
-  Search,
-  ArrowUpDown,
-  ArrowUp,
-  ArrowDown,
-  X,
-  Plus,
-  CheckSquare,
-  AlertCircle,
-  LayoutList,
-  LayoutGrid,
-} from 'lucide-react';
+import { Search, ArrowUp, ArrowDown, X, Plus, CheckSquare, AlertCircle } from 'lucide-react';
 import { apiClient } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -102,7 +91,11 @@ export function TasksClient({ initialTasks, initialProjects }: TasksClientProps)
   const queryString = queryParams.toString();
 
   // Fetch tasks with current filters
-  const { data: tasks, isLoading, isError } = useQuery<TaskWithProject[]>({
+  const {
+    data: tasks,
+    isLoading,
+    isError,
+  } = useQuery<TaskWithProject[]>({
     queryKey: ['tasks', queryString],
     queryFn: () =>
       apiClient.get<TaskWithProject[]>(`/api/tasks${queryString ? `?${queryString}` : ''}`),
@@ -116,7 +109,12 @@ export function TasksClient({ initialTasks, initialProjects }: TasksClientProps)
     initialData: initialProjects ?? undefined,
   });
 
-  const hasActiveFilters = !!(filters.search || filters.projectId || filters.status || filters.priority);
+  const hasActiveFilters = !!(
+    filters.search ||
+    filters.projectId ||
+    filters.status ||
+    filters.priority
+  );
 
   if (isError && !tasks) {
     return (
@@ -236,11 +234,7 @@ export function TasksClient({ initialTasks, initialProjects }: TasksClientProps)
               ? 'Try adjusting your search or filters.'
               : 'Create your first task to get started.'
           }
-          action={
-            hasActiveFilters
-              ? { label: 'Clear Filters', onClick: clearFilters }
-              : undefined
-          }
+          action={hasActiveFilters ? { label: 'Clear Filters', onClick: clearFilters } : undefined}
         />
       ) : (
         <div className="space-y-2">
@@ -258,7 +252,11 @@ export function TasksClient({ initialTasks, initialProjects }: TasksClientProps)
                     <>
                       <span className="text-xs text-muted-foreground">·</span>
                       <span className="text-xs text-muted-foreground">
-                        Due {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                        Due{' '}
+                        {new Date(task.dueDate).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                        })}
                       </span>
                     </>
                   )}

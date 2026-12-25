@@ -1,6 +1,5 @@
 import { APIRequestContext } from '@playwright/test';
-
-const API_URL = 'http://localhost:3001';
+import { E2E_API_URL as API_URL } from '../env';
 
 export class ApiHelper {
   constructor(private request: APIRequestContext) {}

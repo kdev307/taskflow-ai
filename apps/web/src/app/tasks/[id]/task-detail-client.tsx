@@ -5,22 +5,14 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import {
-  ArrowLeft,
-  Edit,
-  Trash2,
-  Calendar,
-  Tag,
-  Clock,
-  AlertCircle,
-} from 'lucide-react';
+import { ArrowLeft, Edit, Trash2, Calendar, Tag, Clock, AlertCircle } from 'lucide-react';
 import { apiClient, ApiError } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { Select } from '@/components/ui/select';
-import { TaskStatusBadge, TaskPriorityBadge } from '@/components/ui/status-badge';
+import { TaskPriorityBadge } from '@/components/ui/status-badge';
 import { Dialog, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { AlertDialog } from '@/components/ui/alert-dialog';
 import { TaskForm } from '@/components/tasks/task-form';
@@ -37,7 +29,11 @@ export function TaskDetailClient({ taskId, initialData }: TaskDetailClientProps)
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
-  const { data: task, isLoading, isError } = useQuery<TaskWithProject>({
+  const {
+    data: task,
+    isLoading,
+    isError,
+  } = useQuery<TaskWithProject>({
     queryKey: ['tasks', taskId],
     queryFn: () => apiClient.get<TaskWithProject>(`/api/tasks/${taskId}`),
     initialData: initialData ?? undefined,
@@ -45,8 +41,7 @@ export function TaskDetailClient({ taskId, initialData }: TaskDetailClientProps)
 
   // Inline status change mutation
   const statusMutation = useMutation({
-    mutationFn: (status: string) =>
-      apiClient.patch(`/api/tasks/${taskId}/status`, { status }),
+    mutationFn: (status: string) => apiClient.patch(`/api/tasks/${taskId}/status`, { status }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks', taskId] });
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
@@ -116,10 +111,7 @@ export function TaskDetailClient({ taskId, initialData }: TaskDetailClientProps)
               Tasks
             </Link>
             <span>/</span>
-            <Link
-              href={`/projects/${task.project.id}`}
-              className="hover:text-foreground"
-            >
+            <Link href={`/projects/${task.project.id}`} className="hover:text-foreground">
               {task.project.name}
             </Link>
           </div>

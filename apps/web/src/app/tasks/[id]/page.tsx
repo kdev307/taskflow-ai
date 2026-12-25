@@ -1,6 +1,6 @@
 import { TaskDetailClient } from './task-detail-client';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 interface TaskDetailPageProps {
   params: Promise<{ id: string }>;

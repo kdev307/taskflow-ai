@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { KanbanBoard } from './kanban-board';
 import type { TaskWithProject, ProjectWithCounts } from '@taskflow/shared';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 async function getTasks(): Promise<TaskWithProject[] | null> {
   try {
