@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, FolderKanban, CheckSquare, Columns, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -45,18 +46,21 @@ export function Sidebar() {
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between h-16 px-6 border-b">
+        <div className="flex items-center justify-between h-16 pl-6 pr-3 border-b">
           <Link href="/" className="flex items-center gap-2">
             <CheckSquare className="h-6 w-6 text-primary" />
             <span className="text-lg font-bold">TaskFlow</span>
           </Link>
-          <button
-            onClick={() => setMobileOpen(false)}
-            className="md:hidden p-1 rounded-md hover:bg-muted"
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden p-1 rounded-md hover:bg-muted"
+              aria-label="Close navigation"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Navigation */}
